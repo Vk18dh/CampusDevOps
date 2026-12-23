@@ -1,0 +1,18 @@
+# Never send these files into the Docker build context!
+# Keeps image builds fast, tiny, and prevents leaking secrets or local DBs.
+.git
+.gitignore
+.github
+__pycache__
+*.py[cod]
+.pytest_cache
+.venv
+venv
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+tests
+postman
+*.md

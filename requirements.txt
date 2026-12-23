@@ -6,8 +6,7 @@ psycopg2-binary==2.9.12
 PyJWT==2.12.1
 bcrypt==3.2.2
 python-dotenv==1.2.2
+celery[redis]==5.4.0
+kombu==5.4.2
 httpx==0.28.1
 pytest==8.4.2
-# Added in Milestone 6 (Docker Compose):
-# celery[redis]
-# redis

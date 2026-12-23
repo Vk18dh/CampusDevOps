@@ -15,18 +15,19 @@ We are building the **Campus Event Registration and Live Waitlist Management Pla
   - Celery/Redis notification dispatcher hook + `notifications` audit table
   - Admin stats endpoint (`/admin/stats`) + HTML/CSS/JS frontend (`/`)
   - Postman collection & environment (`postman/`) with automated test scripts
-- [ ] **M3. Docker Fundamentals, Architecture, Images & Containers**
-  - Explain Docker Engine, daemon, CLI, images vs containers, layers
-  - Verify Docker Desktop / Compose outside sandbox & run first containers
-- [ ] **M4. Containerise Services Using Dockerfiles**
-  - Write optimized Dockerfiles (`.dockerignore`, multi-stage / slim images)
-  - Build and run FastAPI backend container
-- [ ] **M5. Docker Networking, Volumes, Storage, Security & Optimisation**
-  - Bridge networks, DNS service discovery, named volumes vs bind mounts
-  - Non-root container user, env vars/secrets hygiene, layer caching
-- [ ] **M6. Run the Complete Application Using Docker Compose**
-  - Compose stack: Nginx, Frontend, FastAPI, PostgreSQL, Redis, Celery worker
-  - Health checks, `depends_on`, persistent volumes, one-command startup
+- [x] **M3. Docker Fundamentals, Architecture, Images & Containers**
+  - Explain Docker Engine, daemon, CLI, images vs containers, layers, VMs vs containers
+  - Verify Docker Desktop (`29.10.2`) & Compose (`v5.8.1`) and run `hello-world` container
+- [x] **M4. Containerise Services Using Dockerfiles**
+  - Write optimized `Dockerfile` (`python:3.13-slim`, layer caching, non-root `appuser`, `0.0.0.0:8000`) & `.dockerignore`
+  - Built `campus-event-api:m4` (`274 MB`, `80.37 KB` build context) and verified `/health`, `/`, and non-root execution
+- [x] **M5. Docker Networking, Volumes, Storage, Security & Optimisation**
+  - Demonstrated named volume persistence across container destruction
+  - Demonstrated user-defined bridge network DNS (`redis-demo` → `PONG`)
+  - Documented volumes vs bind mounts & container security checklist
+- [x] **M6. Run the Complete Application Using Docker Compose**
+  - Compose stack: `nginx` (`:8080`), `api` (FastAPI), `db` (`postgres:15-alpine` + `pgdata` volume), `redis` (`redis:7-alpine`), `worker` (Celery)
+  - Health checks, `depends_on: service_healthy`, verified end-to-end through Nginx with real Celery dispatch
 - [ ] **M7. Kubernetes Architecture & Core Objects**
   - Control plane vs worker nodes, Pods, Deployments, ReplicaSets, Services, ConfigMaps, Secrets
 - [ ] **M8. Deploy Locally Using Minikube**
