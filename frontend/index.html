@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Events &amp; Live Waitlist</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Campus Event &amp; Waitlist Platform</h1>
+      <p class="subtitle">Milestone 2 &bull; FastAPI + SQLAlchemy + JWT Auth</p>
+    </div>
+    <div id="user-pill" class="user-pill hidden"></div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Auth Panel -->
+    <section id="auth-section" class="card">
+      <h2>Sign In / Register</h2>
+      <div class="grid-2">
+        <form id="register-form">
+          <h3>Create Account</h3>
+          <label>Name <input name="name" required placeholder="Alice" /></label>
+          <label>Email <input name="email" type="email" required placeholder="alice@campus.edu" /></label>
+          <label>Password <input name="password" type="password" required minlength="6" placeholder="secret123" /></label>
+          <label>Role
+            <select name="role">
+              <option value="student">Student</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button type="submit">Register</button>
+        </form>
+
+        <form id="login-form">
+          <h3>Login</h3>
+          <label>Email <input name="email" type="email" required placeholder="alice@campus.edu" /></label>
+          <label>Password <input name="password" type="password" required placeholder="secret123" /></label>
+          <button type="submit" class="secondary">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin-section" class="card hidden">
+      <div class="section-header">
+        <h2>Admin Dashboard</h2>
+        <button id="refresh-stats-btn" class="secondary small">Refresh Stats</button>
+      </div>
+      <div id="stats-grid" class="stats-grid"></div>
+      <form id="create-event-form" class="inline-form">
+        <input name="title" required placeholder="Event title (e.g. Docker 101)" />
+        <input name="location" value="Campus Auditorium" placeholder="Location" />
+        <input name="capacity" type="number" min="1" value="2" required />
+        <button type="submit">Create Event</button>
+      </form>
+    </section>
+
+    <!-- Events List -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Events</h2>
+        <button id="refresh-events-btn" class="secondary small">Refresh</button>
+      </div>
+      <div id="events-list" class="events-list"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications-section" class="card hidden">
+      <div class="section-header">
+        <h2>My Notifications</h2>
+        <button id="refresh-notif-btn" class="secondary small">Refresh</button>
+      </div>
+      <ul id="notif-list" class="notif-list"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
